@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Здравко Марков | Кандидат за народен представител</title>
+  <meta name="description" content="Дигитален профил на Здравко Марков – кандидат за народен представител от коалиция „Прогресивна България“ в 25 МИР София-град и 26 МИР София-област." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Здравко Марков | Кандидат за народен представител" />
+  <meta property="og:description" content="Вярвам, че България може много повече." />
+  <meta property="og:image" content="og-share.jpg" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-2: #ffffff;
+      --text: #101828;
+      --muted: #5f6c7b;
+      --line: rgba(16,24,40,.08);
+      --accent: #1b4fd6;
+      --accent-2: #7a5cff;
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
+      --hero: radial-gradient(circle at top left, rgba(27,79,214,.14), transparent 35%), radial-gradient(circle at top right, rgba(122,92,255,.15), transparent 30%), linear-gradient(180deg, #ffffff, #f5f7fb 55%, #eef2f8 100%);
+      --card: rgba(255,255,255,.72);
+      --glass: saturate(140%) blur(12px);
+    }
+
+    body.dark {
+      --bg: #07111f;
+      --bg-2: #0d1728;
+      --text: #edf2f7;
+      --muted: #aab7c8;
+      --line: rgba(255,255,255,.09);
+      --accent: #79a8ff;
+      --accent-2: #a78bfa;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --hero: radial-gradient(circle at top left, rgba(121,168,255,.20), transparent 35%), radial-gradient(circle at top right, rgba(167,139,250,.20), transparent 30%), linear-gradient(180deg, #081120, #091525 55%, #0c1a2c 100%);
+      --card: rgba(13,23,40,.75);
+      --glass: saturate(130%) blur(12px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: var(--glass);
+      background: color-mix(in srgb, var(--bg-2) 74%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: white; box-shadow: var(--shadow);
+      font-size: 14px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, opacity .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 24px rgba(15,23,42,.06);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border: none;
+    }
+
+    .hero {
+      background: var(--hero);
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: .98;
+      margin: 16px 0 16px;
+      letter-spacing: -.045em;
+    }
+    .lead {
+      font-size: 18px;
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--glass);
+    }
+    .hero-card img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    }
+    .stat small { display: block; color: var(--muted); margin-bottom: 6px; }
+    .stat strong { font-size: 15px; }
+
+    section { padding: 28px 0; }
+    .grid-3, .grid-2, .gallery {
+      display: grid;
+      gap: 18px;
+    }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h2, .card h3 { margin-top: 0; letter-spacing: -.02em; }
+    .section-title {
+      font-size: clamp(26px, 3vw, 38px);
+      margin: 0 0 10px;
+      letter-spacing: -.035em;
+    }
+    .section-text {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 880px;
+      margin-bottom: 18px;
+    }
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-year {
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -.02em;
+    }
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    ul.clean li {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+      line-height: 1.6;
+    }
+    .gallery figure {
+      margin: 0;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery figcaption { padding: 14px; color: var(--muted); font-size: 14px; }
+    .quote {
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin: 0;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: color-mix(in srgb, var(--bg-2) 86%, transparent);
+      font-weight: 700;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .contact-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      word-break: break-word;
+    }
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--bg-2) 90%, transparent);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(.985);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-3, .grid-2, .gallery, .contact-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .hero { padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="campaignSong" src="song.mp3" preload="none"></audio>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ZM</div>
+        <div>
+          <div id="brandTitle">Здравко Марков</div>
+          <small id="brandSub" style="color:var(--muted);font-weight:600;">Кандидат за народен представител</small>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="langBtn">EN</button>
+        <button class="btn" id="themeBtn">🌙</button>
+        <button class="btn" id="musicBtn">♪</button>
+        <button class="btn" id="shareBtn">Share</button>
+        <a href="#contact" class="btn primary" id="ctaTop">Контакт</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="eyebrow" id="eyebrow">25 МИР София-град • 26 МИР София-област • Коалиция „Прогресивна България“</div>
+        <h1 id="heroTitle">Здравко Марков</h1>
+        <p class="lead" id="heroLead">
+          Вярвам, че България може много повече. Не приемам компромиса с потенциала на страната, нито усещането, че развитието трябва да се случва въпреки системата, а не с нейна подкрепа.
+        </p>
+        <div class="hero-actions">
+          <a href="#message" class="btn primary" id="heroBtn1">Послание</a>
+          <a href="#priorities" class="btn" id="heroBtn2">Приоритети</a>
+          <a href="#contact" class="btn" id="heroBtn3">Контакти</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <img src="zdravko-portrait-01.jpg" alt="Портрет на Здравко Марков" />
+        <div class="hero-meta">
+          <div class="stat">
+            <small id="stat1Label">Райони</small>
+            <strong id="stat1Value">25 МИР София-град и 26 МИР София-област</strong>
+          </div>
+          <div class="stat">
+            <small id="stat2Label">Политическа подкрепа</small>
+            <strong id="stat2Value">Коалиция „Прогресивна България“</strong>
+          </div>
+          <div class="stat">
+            <small id="stat3Label">Профил</small>
+            <strong id="stat3Value">Предприемач и президент на БК „Хасково“</strong>
+          </div>
+          <div class="stat">
+            <small id="stat4Label">Ключови теми</small>
+            <strong id="stat4Value">Прогрес, силни институции, растеж, доверие</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="message">
+      <div class="wrap grid-2">
+        <article class="card reveal">
+          <h2 class="section-title" id="messageTitle">Послание</h2>
+          <p class="section-text" id="messageText1">
+            Вярвам, че България може много повече. Истината е, че твърде дълго стоим на едно място – в компромиси, в липса на визия и в усещането, че „така е било и така ще бъде“. Аз не споделям това.
+          </p>
+          <p class="section-text" id="messageText2">
+            Правя крачка към политиката, защото не приемам потенциалът на България да бъде пропиляван. Не приемам способните хора да се борят за своето развитие въпреки системата, вместо тя да работи в тяхна полза. Държавата трябва да бъде партньор, който създава условия за прогрес, растеж и стабилност.
+          </p>
+          <p class="section-text" id="messageText3">
+            Нужно е възстановяване на доверието, силни институции и ясна посока. Това е битката, която си струва да бъде водена. Кандидат съм за народен представител в 25 МИР София-град и 26 МИР София-област от коалиция „Прогресивна България“.
+          </p>
+          <div class="chips">
+            <span class="chip" id="chip1">Доверие</span>
+            <span class="chip" id="chip2">Силни институции</span>
+            <span class="chip" id="chip3">Растеж</span>
+            <span class="chip" id="chip4">Ясна посока</span>
+          </div>
+        </article>
+
+        <aside class="card reveal">
+          <h3 id="timelineTitle">Акценти</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">Кауза</div>
+              <div id="tl1">Политика, ориентирана към реален прогрес, устойчиво развитие и по-силна държава.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Подход</div>
+              <div id="tl2">Работещи институции, предвидима среда и партньорство между държава, граждани и бизнес.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Вота</div>
+              <div id="tl3">Участие в 25 МИР София-град и 26 МИР София-област.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Лидерство</div>
+              <div id="tl4">Подкрепа за посока, която поставя интереса на България над всичко.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Финал</div>
+              <div id="tl5">Заедно можем. Ще успеем.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="bio">
+      <div class="wrap grid-2">
+        <article class="card reveal">
+          <h2 class="section-title" id="bioTitle">Други дейности</h2>
+          <p class="section-text" id="bioText1">
+            Здравко Марков е свързан с предприемаческа среда, обществена активност и спортно управление. Профилът му съчетава бизнес перспектива, интерес към развитието на млади хора и участие в инициативи с практическа насоченост.
+          </p>
+          <p class="section-text" id="bioText2">
+            Като президент на Баскетболен клуб „Хасково“ той е разпознаваем и с ангажимент към спорта, организационното развитие и местната общност. Тази линия на работа допълва публичния му образ на човек с управленски и предприемачески опит.
+          </p>
+          <div class="chips">
+            <span class="chip" id="bioChip1">Предприемачество</span>
+            <span class="chip" id="bioChip2">Спорт</span>
+            <span class="chip" id="bioChip3">Обществена активност</span>
+            <span class="chip" id="bioChip4">Младежки инициативи</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3 id="profileTitle">Профил в кратък формат</h3>
+          <ul class="clean">
+            <li id="profile1"><strong>Родна връзка:</strong> Хасково.</li>
+            <li id="profile2"><strong>Публична роля:</strong> президент на Баскетболен клуб „Хасково“.</li>
+            <li id="profile3"><strong>Професионална насоченост:</strong> бизнес, предприемачество и развитие на среда за растеж.</li>
+            <li id="profile4"><strong>Обществен фокус:</strong> активни хора, стабилност, перспектива и реални възможности.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap reveal">
+        <h2 class="section-title" id="galleryTitle">Галерия</h2>
+        <div class="gallery">
+          <figure>
+            <img src="zdravko-portrait-01.jpg" alt="Официален портрет" />
+            <figcaption id="cap1">Портрет</figcaption>
+          </figure>
+          <figure>
+            <img src="zdravko-basketball-02.jpg" alt="Спортна дейност" />
+            <figcaption id="cap2">Спортна дейност</figcaption>
+          </figure>
+          <figure>
+            <img src="zdravko-business-03.jpg" alt="Професионален контекст" />
+            <figcaption id="cap3">Професионален контекст</figcaption>
+          </figure>
+          <figure>
+            <img src="zdravko-community-04.jpg" alt="Срещи и общност" />
+            <figcaption id="cap4">Срещи и общност</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="priorities">
+      <div class="wrap grid-2">
+        <article class="card reveal">
+          <h2 class="section-title" id="candPriorTitle">Лични приоритети</h2>
+          <ul class="clean">
+            <li id="cp1"><strong>Прогрес и развитие:</strong> повече възможности за хората, които искат да градят, а не да оцеляват въпреки системата.</li>
+            <li id="cp2"><strong>Стабилност и растеж:</strong> държава, която създава условия за икономическа активност и предвидимост.</li>
+            <li id="cp3"><strong>Силни институции:</strong> възстановяване на доверието чрез ясни правила и реална отговорност.</li>
+            <li id="cp4"><strong>Посока:</strong> управление с визия, последователност и практичен резултат.</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="section-title" id="partyPriorTitle">Приоритети на коалицията</h2>
+          <ul class="clean">
+            <li id="pp1"><strong>Държавност:</strong> укрепване на институциите и общественото доверие.</li>
+            <li id="pp2"><strong>Социална устойчивост:</strong> по-малко бедност, повече сигурност и възможности.</li>
+            <li id="pp3"><strong>Икономическо ускорение:</strong> развитие, инвестиции и по-висока ефективност.</li>
+            <li id="pp4"><strong>Технологична модернизация:</strong> въвеждане на високи технологии и иновации.</li>
+            <li id="pp5"><strong>Национален интерес:</strong> политики с ясен фокус върху България.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <article class="card reveal">
+          <p class="quote" id="quoteText">„България има потенциал за много повече, когато доверието, институциите и растежът вървят в една посока.“</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <article class="card contact-box reveal">
+          <h2 class="section-title" id="contactTitle">Контакти</h2>
+          <ul class="clean">
+            <li><strong id="contact1Label">Facebook:</strong> <a href="https://www.facebook.com/zdravko.markov.10/" target="_blank" rel="noopener">facebook.com/zdravko.markov.10</a></li>
+            <li><strong id="contact2Label">Instagram:</strong> <a href="https://www.instagram.com/zmmarkov/" target="_blank" rel="noopener">instagram.com/zmmarkov</a></li>
+            <li><strong id="contact3Label">LinkedIn:</strong> <a href="https://bg.linkedin.com/in/zdravko-markov-6a794713b" target="_blank" rel="noopener">linkedin.com/in/zdravko-markov-6a794713b</a></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <h3 id="contactAsideTitle">За връзка с избиратели</h3>
+          <div class="notice" id="contactAsideText">
+            Страницата е структурирана така, че да представя ясно кандидата, ключовите му послания, обществената му дейност и каналите за директна връзка.
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <!-- Изречението за файловете е премахнато -->
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      bg: {
+        brandSub: 'Кандидат за народен представител',
+        eyebrow: '25 МИР София-град • 26 МИР София-област • Коалиция „Прогресивна България“',
+        heroTitle: 'Здравко Марков',
+        heroLead: 'Вярвам, че България може много повече. Не приемам компромиса с потенциала на страната, нито усещането, че развитието трябва да се случва въпреки системата, а не с нейна подкрепа.',
+        heroBtn1: 'Послание', heroBtn2: 'Приоритети', heroBtn3: 'Контакти', ctaTop: 'Контакт',
+        stat1Label: 'Райони', stat1Value: '25 МИР София-град и 26 МИР София-област', stat2Label: 'Политическа подкрепа', stat2Value: 'Коалиция „Прогресивна България"', stat3Label: 'Профил', stat3Value: 'Предприемач и президент на БК „Хасково“', stat4Label: 'Ключови теми', stat4Value: 'Прогрес, силни институции, растеж, доверие',
+        messageTitle: 'Послание',
+        messageText1: 'Вярвам, че България може много повече. Истината е, че твърде дълго стоим на едно място – в компромиси, в липса на визия и в усещането, че „така е било и така ще бъде“. Аз не споделям това.',
+        messageText2: 'Правя крачка към политиката, защото не приемам потенциалът на България да бъде пропиляван. Не приемам способните хора да се борят за своето развитие въпреки системата, вместо тя да работи в тяхна полза. Държавата трябва да бъде партньор, който създава условия за прогрес, растеж и стабилност.',
+        messageText3: 'Нужно е възстановяване на доверието, силни институции и ясна посока. Това е битката, която си струва да бъде водена. Кандидат съм за народен представител в 25 МИР София-град и 26 МИР София-област от коалиция „Прогресивна България“.',
+        chip1: 'Доверие', chip2: 'Силни институции', chip3: 'Растеж', chip4: 'Ясна посока',
+        timelineTitle: 'Акценти', tl1: 'Политика, ориентирана към реален прогрес, устойчиво развитие и по-силна държава.', tl2: 'Работещи институции, предвидима среда и партньорство между държава, граждани и бизнес.', tl3: 'Участие в 25 МИР София-град и 26 МИР София-област.', tl4: 'Подкрепа за посока, която поставя интереса на България над всичко.', tl5: 'Заедно можем. Ще успеем.',
+        bioTitle: 'Други дейности', bioText1: 'Здравко Марков е свързан с предприемаческа среда, обществена активност и спортно управление. Профилът му съчетава бизнес перспектива, интерес към развитието на млади хора и участие в инициативи с практическа насоченост.', bioText2: 'Като президент на Баскетболен клуб „Хасково“ той е разпознаваем и с ангажимент към спорта, организационното развитие и местната общност. Тази линия на работа допълва публичния му образ на човек с управленски и предприемачески опит.',
+        bioChip1: 'Предприемачество', bioChip2: 'Спорт', bioChip3: 'Обществена активност', bioChip4: 'Младежки инициативи',
+        profileTitle: 'Профил в кратък формат', profile1: '<strong>Родна връзка:</strong> Хасково.', profile2: '<strong>Публична роля:</strong> президент на Баскетболен клуб „Хасково“.', profile3: '<strong>Професионална насоченост:</strong> бизнес, предприемачество и развитие на среда за растеж.', profile4: '<strong>Обществен фокус:</strong> активни хора, стабилност, перспектива и реални възможности.',
+        galleryTitle: 'Галерия', cap1: 'Портрет', cap2: 'Спортна дейност', cap3: 'Професионален контекст', cap4: 'Срещи и общност',
+        candPriorTitle: 'Лични приоритети', cp1: '<strong>Прогрес и развитие:</strong> повече възможности за хората, които искат да градят, а не да оцеляват въпреки системата.', cp2: '<strong>Стабилност и растеж:</strong> държава, която създава условия за икономическа активност и предвидимост.', cp3: '<strong>Силни институции:</strong> възстановяване на доверието чрез ясни правила и реална отговорност.', cp4: '<strong>Посока:</strong> управление с визия, последователност и практичен резултат.',
+        partyPriorTitle: 'Приоритети на коалицията', pp1: '<strong>Държавност:</strong> укрепване на институциите и общественото доверие.', pp2: '<strong>Социална устойчивост:</strong> по-малко бедност, повече сигурност и възможности.', pp3: '<strong>Икономическо ускорение:</strong> развитие, инвестиции и по-висока ефективност.', pp4: '<strong>Технологична модернизация:</strong> въвеждане на високи технологии и иновации.', pp5: '<strong>Национален интерес:</strong> политики с ясен фокус върху България.',
+        quoteText: '„България има потенциал за много повече, когато доверието, институциите и растежът вървят в една посока.“',
+        contactTitle: 'Контакти', contact1Label: 'Facebook', contact2Label: 'Instagram', contact3Label: 'LinkedIn',
+        contactAsideTitle: 'За връзка с избиратели', contactAsideText: 'Страницата е структурирана така, че да представя ясно кандидата, ключовите му послания, обществената му дейност и каналите за директна връзка.',
+        footerText: 'Файлове в папката: index.html, song.mp3, og-share.jpg, zdravko-portrait-01.jpg, zdravko-basketball-02.jpg, zdravko-business-03.jpg, zdravko-community-04.jpg',
+        shareBtn: 'Сподели'
+      },
+      en: {
+        brandSub: 'Candidate for Member of Parliament',
+        eyebrow: '25th Sofia City District • 26th Sofia Region District • Progressive Bulgaria Coalition',
+        heroTitle: 'Zdravko Markov',
+        heroLead: 'I believe Bulgaria can achieve much more. I reject compromise with the country’s potential and the notion that people must succeed despite the system instead of with its support.',
+        heroBtn1: 'Message', heroBtn2: 'Priorities', heroBtn3: 'Contacts', ctaTop: 'Contact',
+        stat1Label: 'Districts', stat1Value: '25th Sofia City and 26th Sofia Region', stat2Label: 'Political backing', stat2Value: 'Progressive Bulgaria Coalition', stat3Label: 'Profile', stat3Value: 'Entrepreneur and President of BC Haskovo', stat4Label: 'Key themes', stat4Value: 'Progress, strong institutions, growth, trust',
+        messageTitle: 'Message',
+        messageText1: 'I believe Bulgaria can achieve much more. The truth is that for too long we have remained in one place — in compromises, in lack of vision and in the feeling that “this is how it has always been and always will be.” I do not share that view.',
+        messageText2: 'I am stepping into politics because I do not accept Bulgaria’s potential being wasted. I do not accept capable people having to fight for their development despite the system instead of having it work in their favor. The state should be a partner that creates conditions for progress, growth and stability.',
+        messageText3: 'Trust must be restored, institutions must be strong and the direction must be clear. This is a battle worth fighting. I am a candidate for parliament in the 25th Sofia City District and the 26th Sofia Region District from the Progressive Bulgaria Coalition.',
+        chip1: 'Trust', chip2: 'Strong institutions', chip3: 'Growth', chip4: 'Clear direction',
+        timelineTitle: 'Highlights', tl1: 'Politics focused on real progress, sustainable development and a stronger state.', tl2: 'Functioning institutions, a predictable environment and partnership between the state, citizens and business.', tl3: 'Running in the 25th Sofia City District and the 26th Sofia Region District.', tl4: 'Support for a direction that places Bulgaria’s interest above all else.', tl5: 'Together we can. We will succeed.',
+        bioTitle: 'Other Activities', bioText1: 'Zdravko Markov is associated with entrepreneurship, public engagement and sports management. His profile combines business perspective, interest in youth development and participation in practical initiatives.', bioText2: 'As President of BC Haskovo, he is also recognized for his commitment to sport, organizational development and the local community. This complements his public image as a person with management and entrepreneurial experience.',
+        bioChip1: 'Entrepreneurship', bioChip2: 'Sports', bioChip3: 'Public engagement', bioChip4: 'Youth initiatives',
+        profileTitle: 'Profile at a Glance', profile1: '<strong>Home connection:</strong> Haskovo.', profile2: '<strong>Public role:</strong> President of BC Haskovo.', profile3: '<strong>Professional focus:</strong> business, entrepreneurship and creating an environment for growth.', profile4: '<strong>Public focus:</strong> active people, stability, perspective and real opportunities.',
+        galleryTitle: 'Gallery', cap1: 'Portrait', cap2: 'Sports activity', cap3: 'Professional context', cap4: 'Meetings and community',
+        candPriorTitle: 'Personal Priorities', cp1: '<strong>Progress and development:</strong> more opportunities for people who want to build rather than merely survive despite the system.', cp2: '<strong>Stability and growth:</strong> a state that creates conditions for economic activity and predictability.', cp3: '<strong>Strong institutions:</strong> restoring trust through clear rules and real accountability.', cp4: '<strong>Direction:</strong> governance with vision, consistency and practical results.',
+        partyPriorTitle: 'Coalition Priorities', pp1: '<strong>Statehood:</strong> stronger institutions and public trust.', pp2: '<strong>Social resilience:</strong> less poverty, more security and more opportunity.', pp3: '<strong>Economic acceleration:</strong> development, investment and higher efficiency.', pp4: '<strong>Technological modernization:</strong> adoption of advanced technologies and innovation.', pp5: '<strong>National interest:</strong> policies clearly focused on Bulgaria.',
+        quoteText: '“Bulgaria has the potential for much more when trust, institutions and growth move in the same direction.”',
+        contactTitle: 'Contacts', contact1Label: 'Facebook', contact2Label: 'Instagram', contact3Label: 'LinkedIn',
+        contactAsideTitle: 'For voter communication', contactAsideText: 'The page is structured to present the candidate clearly, highlight key messages, public activity and direct communication channels.',
+        footerText: 'Files in the folder: index.html, song.mp3, og-share.jpg, zdravko-portrait-01.jpg, zdravko-basketball-02.jpg, zdravko-business-03.jpg, zdravko-community-04.jpg',
+        shareBtn: 'Share'
+      }
+    };
+
+    let currentLang = 'bg';
+    const htmlTargets = ['profile1','profile2','profile3','profile4','cp1','cp2','cp3','cp4','pp1','pp2','pp3','pp4','pp5'];
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      Object.keys(dict).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (htmlTargets.includes(id)) {
+          el.innerHTML = dict[id];
+        } else {
+          el.textContent = dict[id];
+        }
+      });
+      document.documentElement.lang = lang;
+      document.getElementById('langBtn').textContent = lang === 'bg' ? 'EN' : 'BG';
+      currentLang = lang;
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      applyLanguage(currentLang === 'bg' ? 'en' : 'bg');
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    const audio = document.getElementById('campaignSong');
+    document.getElementById('musicBtn').addEventListener('click', async () => {
+      if (audio.paused) {
+        try { await audio.play(); } catch (e) {}
+      } else {
+        audio.pause();
+      }
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: document.title,
+        text: currentLang === 'bg' ? 'Здравко Марков | Кандидат за народен представител' : 'Zdravko Markov | Candidate for Member of Parliament',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          alert(currentLang === 'bg' ? 'Линкът е копиран.' : 'Link copied.');
+        } catch (e) {
+          alert(window.location.href);
+        }
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    applyLanguage('bg');
+  </script>
+</body>
+</html>
